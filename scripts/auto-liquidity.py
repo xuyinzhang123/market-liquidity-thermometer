@@ -70,21 +70,28 @@ def parse_list(page):
 
 
 def parse_announcement(page, url):
-    match = re.search(r'<meta\s+name=["\']PubDate["\']\s+content=["\'](\d{4}-\d{2}-\d{2})', page, re.I)
-    if not match:
-        raise ValueError('公告缺少发布日期')
-    day = match[1]
     # Only the actual article body, never a meta-description or navigation table.
     body = re.split(r'<div\b[^>]*id=["\']zoom["\'][^>]*>', page, maxsplit=1, flags=re.I)
     if len(body) != 2:
         raise ValueError('公告正文格式变化')
     body = body[1].split('打印本页')[0]
-    published_day = re.search(r'(\d{4})年(\d{1,2})月(\d{1,2})日', text(body))
+    body_text = text(body)
+    # The PBOC list uses the same generic title for Hong Kong bill tenders.
+    # Ignore only a positively identified bill-only notice, not unknown formats.
+    if ('香港金融管理局' in body_text and '债务工具中央结算系统' in body_text
+            and re.search(r'发行了.{0,60}央行票据', body_text)
+            and '逆回购' not in body_text):
+        return None
+    match = re.search(r'<meta\s+name=["\']PubDate["\']\s+content=["\'](\d{4}-\d{2}-\d{2})', page, re.I)
+    if not match:
+        raise ValueError('公告缺少发布日期')
+    day = match[1]
+    published_day = re.search(r'(\d{4})年(\d{1,2})月(\d{1,2})日', body_text)
     if not published_day or date(*map(int, published_day.groups())).isoformat() != day:
-        raise ValueError(f'公告发布日期与操作日不一致: {url} {day} {text(body)[:180]}')
+        raise ValueError(f'公告发布日期与操作日不一致: {url} {day} {body_text[:180]}')
     rows = []
     for table in re.findall(r'<table\b.*?</table>', body, re.S | re.I):
-        if '逆回购' not in text(body) or '期限' not in text(table):
+        if '逆回购' not in body_text or '期限' not in text(table):
             continue
         for row in re.findall(r'<tr\b.*?</tr>', table, re.S | re.I):
             cells = [text(c) for c in re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]>', row, re.S | re.I)]
@@ -98,7 +105,7 @@ def parse_announcement(page, url):
             if not amounts:
                 raise ValueError('公告缺少中标量')
             rows.append({'date': day, 'term': term, 'amt': amounts[-1], 'rate': rates[-1] if rates else None, 'url': url})
-    overnight = re.search(r'开展了([\d,.]+)亿元隔夜逆回购操作', text(body))
+    overnight = re.search(r'开展了([\d,.]+)亿元隔夜逆回购操作', body_text)
     if overnight and not any(r['term'] == 1 for r in rows):
         rows.append({'date':day,'term':1,'amt':number(overnight[1]),'rate':None,'url':url})
     if not rows:
@@ -106,6 +113,16 @@ def parse_announcement(page, url):
     if len({r['term'] for r in rows}) != len(rows):
         raise ValueError('公告期限重复')
     return {'date': day, 'rows': rows, 'url': url, 'sha256': hashlib.sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest()}
+
+
+def collect_announcements(urls):
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        parsed = pool.map(lambda u: parse_announcement(fetch(u), u), urls)
+        # Unknown or malformed notices still raise; a skipped bill is not a zero.
+        announcements = [item for item in parsed if item is not None]
+    if not announcements:
+        raise ValueError('没有可验证的常规逆回购公告')
+    return announcements
 
 
 def parse_rates(payload, today):
@@ -244,8 +261,7 @@ def main():
         with ThreadPoolExecutor(max_workers=3) as pool:
             fetched = list(pool.map(fetch,[PBOC,RATES,HISTORY]))
         urls = parse_list(fetched[0])
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            announcements = list(pool.map(lambda u:parse_announcement(fetch(u),u),urls))
+        announcements = collect_announcements(urls)
         if any(a['date'] > today for a in announcements):
             raise ValueError('央行公告日期在未来')
         latest = max(announcements,key=lambda a:a['date'])
