@@ -1,15 +1,15 @@
-/* 市场流动性温度计 · 股市行情自动更新，流动性数据日期单独保留。 */
+/* 自动采集：来源、时间、口径见 collection；不把旧数据标成当天。 */
 window.PBEC_DATA = {
-  "date": "2026-11-23",
+  "date": "2026-12-22",
   "rev": 1,
   "policyRate": 1.25,
   "termPremium": 10,
-  "dr001": 1.2621,
-  "dr007": 1.372,
+  "dr001": 1.2583,
+  "dr007": 1.2863,
   "r001": null,
   "r007": null,
-  "chg001": -3.97,
-  "chg007": -2.4,
+  "chg001": 1.24,
+  "chg007": 0.97,
   "factors": {
     "tax": false,
     "monthEnd": false,
@@ -20,42 +20,42 @@ window.PBEC_DATA = {
   },
   "ops": [
     {
-      "date": "2026-11-23",
+      "date": "2026-12-22",
       "type": "隔夜逆回购",
-      "amt": 4995,
-      "due": 3795
+      "amt": 2470.0,
+      "due": 3960.0
     },
     {
-      "date": "2026-11-20",
+      "date": "2026-12-21",
       "type": "隔夜逆回购",
-      "amt": 3795,
-      "due": 7675
+      "amt": 3960.0,
+      "due": 2465.0
     },
     {
-      "date": "2026-11-19",
+      "date": "2026-12-18",
       "type": "隔夜逆回购",
-      "amt": 7675,
-      "due": 7002
+      "amt": 2465.0,
+      "due": 2625.0
     },
     {
-      "date": "2026-11-18",
+      "date": "2026-12-17",
       "type": "隔夜逆回购",
-      "amt": 7002,
-      "due": 7140
+      "amt": 2625.0,
+      "due": 535.0
     },
     {
-      "date": "2026-11-17",
+      "date": "2026-12-16",
       "type": "隔夜逆回购",
-      "amt": 7140,
-      "due": 4600
+      "amt": 535.0,
+      "due": 1815.0
     }
   ],
   "market": {
-    "date": "2026-12-21",
-    "amount": 13598.87,
-    "prevAmount": 13466.43,
-    "prevDate": "2026-12-18",
-    "source": "2026-12-21 收盘 · 东方财富沪深指数日线成交额（自动更新；不代表流动性评分已更新）"
+    "date": "2026-12-22",
+    "amount": 14340.14,
+    "prevAmount": 13598.87,
+    "prevDate": "2026-12-21",
+    "source": "2026-12-22 15:40 盘中累计 · 东方财富（前日基准为全天，盘中不可直接比较；流动性评分未更新）"
   },
   "history": [
     {
@@ -382,6 +382,32 @@ window.PBEC_DATA = {
       "estimate": false,
       "method": "auto-repo-v1",
       "note": "常规质押逆回购（隔夜及有公告的其他期限）；不含买断式逆回购、MLF、国库现金定存与国债买卖；2026-11-23 17:00 加权利率，日终"
+    },
+    {
+      "date": "2026-12-22",
+      "mode": "v0",
+      "score": 56.91,
+      "verdict": "中性",
+      "net": -1490,
+      "spread": -6.37,
+      "dr001": 1.2583,
+      "dr007": 1.2863,
+      "estimate": false,
+      "method": "auto-repo-v1",
+      "note": "常规质押逆回购（隔夜及有公告的其他期限）；不含买断式逆回购、MLF、国库现金定存与国债买卖；2026-12-22 15:30 加权利率，盘中"
+    },
+    {
+      "date": "2026-12-22",
+      "mode": "price",
+      "score": 57.82,
+      "verdict": "中性",
+      "net": -1490,
+      "spread": -6.37,
+      "dr001": 1.2583,
+      "dr007": 1.2863,
+      "estimate": false,
+      "method": "auto-repo-v1",
+      "note": "常规质押逆回购（隔夜及有公告的其他期限）；不含买断式逆回购、MLF、国库现金定存与国债买卖；2026-12-22 15:30 加权利率，盘中"
     }
   ],
   "marketStats": [
@@ -658,13 +684,37 @@ window.PBEC_DATA = {
       "fundNet": null,
       "amountChg": null,
       "note": "自动评分样本；市场表现未采集，不以其他日期行情配对"
+    },
+    {
+      "date": "2026-12-22",
+      "mode": "v0",
+      "method": "auto-repo-v1",
+      "score": 56.91,
+      "state": "中性",
+      "shPct": null,
+      "szPct": null,
+      "fundNet": null,
+      "amountChg": null,
+      "note": "自动评分样本；市场表现未采集，不以其他日期行情配对"
+    },
+    {
+      "date": "2026-12-22",
+      "mode": "price",
+      "method": "auto-repo-v1",
+      "score": 57.82,
+      "state": "中性",
+      "shPct": null,
+      "szPct": null,
+      "fundNet": null,
+      "amountChg": null,
+      "note": "自动评分样本；市场表现未采集，不以其他日期行情配对"
     }
   ],
   "collection": {
     "method": "auto-repo-v1",
-    "rateTime": "2026-11-23 17:00",
-    "ratePhase": "日终",
-    "trendBaseDate": "2026-11-16",
+    "rateTime": "2026-12-22 15:30",
+    "ratePhase": "盘中",
+    "trendBaseDate": "2026-12-15",
     "operationScope": "常规质押逆回购（隔夜及有公告的其他期限）；不含买断式逆回购、MLF、国库现金定存与国债买卖",
     "factorScope": "税期14–18日、月/季末最后4个自然日为日历假设；春节、政府债和财政因素未自动判定，取中性",
     "missingOptional": [
@@ -678,104 +728,104 @@ window.PBEC_DATA = {
     },
     "announcements": [
       {
-        "date": "2026-11-23",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112309000142020/index.html",
-        "sha256": "8a839bde513fc4c02a7278ef5476c68b41be1888513f43f5ae31e7bbcaa62ade"
+        "date": "2026-12-22",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+        "sha256": "1cb7553124a28732f6b227b793e4870d294aa01c4889e66924d2ca3b6d998562"
       },
       {
-        "date": "2026-11-20",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112008523941940/index.html",
-        "sha256": "2591d8194a91b775f28a305346aee8e56020ca24e04d9c8f342d1690b0f79e0c"
+        "date": "2026-12-21",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122108501121942/index.html",
+        "sha256": "048bbe4661af7070c94997a71a185f03a85946179fcb276a80053724260524d8"
       },
       {
-        "date": "2026-11-19",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111908555223899/index.html",
-        "sha256": "3ab5e8fceafdd42feb7288d17b66b68c05bc7eabf9e0ccc8776603e4e1e24d06"
+        "date": "2026-12-18",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121808511469362/index.html",
+        "sha256": "eac7feea5864f62dd2539c461d57736bc1aa10dd9aab9af9684949ad7ef8f0e3"
       },
       {
-        "date": "2026-11-18",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111808511557962/index.html",
-        "sha256": "fd7ebb58873f3e41d044b4fff9dced5ffe5ddc7274caf44a0c55770a2625b942"
+        "date": "2026-12-17",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121708493232826/index.html",
+        "sha256": "0e5c432d4edc829ea666cb04d98c2d7d2b12fb9261648b8c83146603bf044666"
       },
       {
-        "date": "2026-11-17",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111708520297433/index.html",
-        "sha256": "e9f424e8619c80810f554d27d7ae3c330600673c2b54dd6d5ecfcfcd885fde8d"
+        "date": "2026-12-16",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121608502130845/index.html",
+        "sha256": "51b95b5a2a17f27f8db44f25966e1e396866efa236b4a755f0111ea1f0483b69"
       },
       {
-        "date": "2026-11-16",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111609020776084/index.html",
-        "sha256": "9413f756ad6336b0f4078c394a9e5eae1d4d77dda54d4d3d27b2b99892642761"
+        "date": "2026-12-15",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121508492533413/index.html",
+        "sha256": "126e2f853e1867ec02ed2797149bb70ea56f5dedde05e36c79ecd1021bc11c2e"
       },
       {
-        "date": "2026-11-13",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111308562844801/index.html",
-        "sha256": "927b599e62a43573c7f2dbab66b966c1dd529311d5391b867f113d49dcc9fbf4"
+        "date": "2026-12-14",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121408532275763/index.html",
+        "sha256": "62604e53956c41ad8582dd8ae90c4df326f55e617537376ecce423820298711a"
       },
       {
-        "date": "2026-11-12",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111208502561107/index.html",
-        "sha256": "4398c2b553096f6b9dd4f0e18daf430c064f703a484904dfb6fcd47ba3dddf19"
+        "date": "2026-12-11",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121108493130809/index.html",
+        "sha256": "fce0acdc3821f4bf87b3e777f4f0cd9f62a82402bc1c02a5f07de5336d61ed38"
       },
       {
-        "date": "2026-11-11",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111108534983582/index.html",
-        "sha256": "647e2a2540d54dfd602f15f211a6a036633d172d80669af050834c040538a025"
+        "date": "2026-12-10",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121008502832851/index.html",
+        "sha256": "96f2a3e841522464e15ed3c053d8042147295b7d703af58f9cb4cd5b389dd501"
       },
       {
-        "date": "2026-11-10",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026111008535086262/index.html",
-        "sha256": "8aa60c083da73c587c727ee3bfe5590810b8fcc03da5d814a3f717c221cd4de8"
+        "date": "2026-12-09",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120908491238393/index.html",
+        "sha256": "9bf0fac09a670d7ea0c01667c7dc503c1fc0ae3c12038931e97a6f488da02991"
       },
       {
-        "date": "2026-11-09",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026110908582629771/index.html",
-        "sha256": "0f17006c4f865655d104dc0740f31dbcd6dcacf14d5ab6ed8553f3a2b5eb5c4e"
+        "date": "2026-12-08",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120808504175049/index.html",
+        "sha256": "ce43d6178b662ed26c653760877a46d7a8d64c46c523a3792549c54e1a037dcb"
       },
       {
-        "date": "2026-11-06",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026110609100813149/index.html",
-        "sha256": "c01470c56458c9f630c5c7572b0797288777fc00d2e1bd5a68f6061a9293d90e"
+        "date": "2026-12-07",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
+        "sha256": "8e3446c02984a2c71f368859fde49fee90a007c7a2b51d4ecd28824751101539"
       },
       {
-        "date": "2026-11-05",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026110509101362150/index.html",
-        "sha256": "d09eb75b3dbd67ff64aa6fdee92883105c4cdf4d565b259d5b36220e08332af2"
+        "date": "2026-12-04",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120408485382818/index.html",
+        "sha256": "bb7ae8c3ed6d62149dbd97f6064cf7e87fa6bfa74f243f842c357b16b9919add"
       },
       {
-        "date": "2026-11-04",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026110408563592581/index.html",
-        "sha256": "65b77e7666f21290abfc4f07c64d39803c7728528ac61b4d7ca12e2abb675af3"
+        "date": "2026-12-03",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120308492568945/index.html",
+        "sha256": "aa2a31a2851cd623d2e944b4ef146a3c333d38592280f59cd009fe11d8764d47"
       },
       {
-        "date": "2026-11-03",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026110309140391220/index.html",
-        "sha256": "f30ac86ff391cf0561a83d12f82d5616c6aac92848849ba42d4abd17da24e7c5"
+        "date": "2026-12-02",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120208495997722/index.html",
+        "sha256": "cbbc2e9d43556458c122091c7d75f76e642b81b56ea8c64743fe1f6948d0d281"
       },
       {
-        "date": "2026-11-02",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026110208540841613/index.html",
-        "sha256": "265433791f3f215b2f5cecfd6c7e4718dde228f10f9750634a5423f8745a37a6"
+        "date": "2026-12-01",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120108501543972/index.html",
+        "sha256": "e590172e0de355267695da78194cc11b611ce2322a89424d192b77aa6b59c8b2"
       },
       {
-        "date": "2026-10-30",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026103008462393538/index.html",
-        "sha256": "35739d40ba49a9cf03980ca0b297cd65d0d6d59ec6ed49e3d9a87712b322d5fd"
+        "date": "2026-11-30",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026113008494995067/index.html",
+        "sha256": "9ee83b2dafae217e7b29b9a7db01bff248819cbc6aefecaf125aa1a3e3995c12"
       },
       {
-        "date": "2026-10-29",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026102908501935376/index.html",
-        "sha256": "383470d77e562b1aaf50c257e88dcedc49c7aa281b63b62f2704c112030a1a5a"
+        "date": "2026-11-27",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112708520656646/index.html",
+        "sha256": "fe1e2c107a4f37f7b28bdbd000d6cdc87982f981ab59c924a1402801f160fc27"
       },
       {
-        "date": "2026-10-28",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026102808465912088/index.html",
-        "sha256": "5586821af9af0f810bb8affae5b26b2c984d70ea68c68b5d60759ccab24dced0"
+        "date": "2026-11-26",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112608535053011/index.html",
+        "sha256": "69457cee29abf068b77ac1411a5750b9e8dee59cff2fb5e433e5aa6439d8bd95"
       },
       {
-        "date": "2026-10-27",
-        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026102708510355509/index.html",
-        "sha256": "a2e020ab07aef997fe37a3e272902b4d02b7b92a729ff78259da3cd6fe277020"
+        "date": "2026-11-25",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112508510987799/index.html",
+        "sha256": "d96214c1436871a6ddd8489466fc6d6d36947ecd8959536ce2b42c133f4d6940"
       }
     ]
   }
